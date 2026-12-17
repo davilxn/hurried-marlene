@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+referencia/
+data/raw/
+results/**/*.npz
+results/smoke/
+data/read/*.arff
+.github/
+docs/
+results/**/logs/
+results/**/*.log

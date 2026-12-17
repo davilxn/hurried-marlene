@@ -1,0 +1,69 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,top=1.8cm,bottom=1.8cm,left=2cm,right=2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{leftmargin=14pt,itemsep=1pt,topsep=2pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries BRPW-MARLENE Seletivo: Poda de Dependências Pairwise para\\
+  Fluxos Multi-Rótulo Não Estacionários\par}
+  \vspace{4pt}
+  {\small Proposta de Projeto --- Machine Learning em Ambientes Não Estacionários (CIn/UFPE)\\
+  Prof.\ Adriano Lorena Inácio --- Novembro de 2026\par}
+\end{center}
+
+\section{Equipe e título provisório}
+\textbf{Equipe:} Davi Santos Alexandrino.\\
+\textbf{Título provisório:} \textit{BRPW-MARLENE Seletivo: um estudo sobre a poda de dependências pairwise para fluxos multi-rótulo não estacionários.}
+
+\section{Motivação e problema}
+Em fluxos de dados multi-rótulo, cada rótulo pode sofrer \textit{concept drift} de forma síncrona ou assíncrona, e as dependências entre rótulos também podem mudar ao longo do tempo. Du et al.~\cite{du2025} propuseram o BR-MARLENE, que transfere conhecimento entre sub-classificadores de rótulos diferentes (e de streams-fonte), e o BRPW-MARLENE, que além disso modela e transfere \textbf{dependências pairwise} entre rótulos, obtendo o melhor desempenho preditivo entre os métodos avaliados. Contudo, o BRPW-MARLENE cria $|L|(|L|-1)$ classificadores pairwise (PW) por stream, e cada um é ponderado para cada dependência-alvo. No artigo original ele foi avaliado apenas no Yeast (14 rótulos), sendo cerca de $53\times$ mais lento que o BR-MARLENE; os próprios autores apontam a escalabilidade como o principal desafio em aberto. Em muitos problemas reais, porém, apenas uma fração pequena dos pares de rótulos é de fato dependente, o que sugere que grande parte desse custo pode ser desnecessária.
+
+\section{Questão de investigação}
+\textbf{É possível reduzir substancialmente o custo computacional do BRPW-MARLENE, modelando apenas um subconjunto dinâmico de dependências pairwise, mantendo um desempenho preditivo competitivo com o modelo completo em fluxos multi-rótulo com concept drift?} Questões secundárias: (i) o ganho vem de uma seleção \textit{informada} dos pares, ou apenas de usar menos classificadores? (ii) a seleção online identifica corretamente os pares realmente dependentes, inclusive após um drift na dependência?
+
+\section{Experimento proposto}
+O experimento está organizado em um \textbf{núcleo}, que constitui o compromisso do projeto, e em \textbf{extensões}, a serem realizadas conforme o tempo disponível e a orientação do professor.
+
+\textbf{Métodos (núcleo).} Partindo da implementação pública do BR/BRPW-MARLENE~\cite{du2025}, será implementada a variante \textbf{BRPW-MARLENE top-$k$}: para cada rótulo, mantêm-se classificadores PW apenas para os $k$ rótulos mais dependentes dele, estimados online pelo coeficiente $\phi$ entre pares de rótulos, calculado com fator de esquecimento para acompanhar mudanças. A seleção é reavaliada quando um drift é detectado (ou a cada $N$ exemplos); pares que saem do top-$k$ são congelados, e não descartados, para que possam ser reaproveitados caso voltem a ser relevantes. O uso de top-$k$ (em vez de um limiar) torna o custo previsível, de $O(|L|^2)$ para $O(k\cdot|L|)$ classificadores PW, e faz de $k$ o eixo natural do trade-off custo $\times$ desempenho, com $k \in \{1, 2, 3, 5\}$.
+
+\textbf{Extensão: poda por contribuição.} Como alternativa, um classificador PW é mantido apenas se seu peso no ensemble permanecer acima de um limiar por um período. Essa estratégia exige treinar os pares antes de podá-los e, portanto, reduz principalmente o custo de predição e o de longo prazo; sua comparação com a poda por correlação é de interesse, mas secundária.
+
+\textbf{Baselines.} (i) BRPW-MARLENE original (todos os pares); (ii) BR-MARLENE (sem dependências); (iii) \textbf{BRPW-MARLENE com $k$ pares aleatórios}, controle essencial para separar o efeito da seleção informada do simples efeito de ter menos classificadores. \textit{Extensão:} um método de referência da literatura multi-rótulo em streams (p.\ ex., GOBR ou EaBR, disponíveis no MOA/MEKA).
+
+\textbf{Datasets e streams.}
+\begin{itemize}
+  \item \textbf{Yeast} (14 rótulos; núcleo): permite a comparação completa com o BRPW-MARLENE original, como no artigo.
+  \item \textbf{Stream sintético com dependências conhecidas} (5 a 10 rótulos; núcleo): adaptação do gerador do artigo em que apenas um subconjunto de pares é dependente (p.\ ex., $y_3 = y_1$ com probabilidade $p$), com drift abrupto na estrutura de dependências em um ponto conhecido. Permite medir a \textbf{precisão da seleção} (os pares escolhidos são os verdadeiros?) e o tempo para reagir ao drift.
+  \item \textbf{TMC2007} (22 rótulos; extensão): avaliação de escalabilidade. Como o BRPW completo é estimado em ordem de horas por execução nesse dataset, serão usadas menos repetições (5 a 10, em vez das 30 do artigo).
+\end{itemize}
+
+\textbf{Métricas.} Macro-G-Mean, Micro-G-Mean e Label-set-G-Mean (as métricas propostas em~\cite{du2025} para desbalanceamento), com avaliação prequencial em janela deslizante; tempo de execução; número de classificadores PW ativos ao longo do stream; e, no sintético, precisão e revocação dos pares selecionados. A significância será avaliada pelos testes de Friedman e Nemenyi.
+
+\section{Resultados esperados}
+Espera-se uma redução de custo aproximadamente proporcional a $k/(|L|-1)$ no número de classificadores PW. O desempenho preditivo deve ser próximo ao do modelo completo quando as dependências verdadeiras são esparsas, e possivelmente inferior quando muitas dependências fracas contribuem em conjunto. A comparação com $k$ aleatório indicará se a seleção por $\phi$ agrega valor real. Uma limitação a ser discutida é que $\phi$ mede a correlação \textit{marginal} entre rótulos, enquanto o classificador PW modela a dependência \textit{condicional} $P(y_q \mid x, y_{q'})$; pares correlacionados podem ser redundantes dado $x$. O resultado principal será um mapa do trade-off entre seletividade, custo e desempenho, indicando em que condições a poda é vantajosa.
+
+\renewcommand{\refname}{\normalfont\large\bfseries 6.\ Referências}
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{du2025} H.~Du, L.~L.~Minku, A.~Lawlor, H.~Zhou. Multi-Label Transfer Learning in Non-Stationary Data Streams. In: \textit{IEEE International Conference on Data Mining (ICDM)}, 2025, pp.~218--227.
+\bibitem{read2012} J.~Read, A.~Bifet, G.~Holmes, B.~Pfahringer. Scalable and efficient multi-label classification for evolving data streams. \textit{Machine Learning}, 88(1--2):243--272, 2012.
+\bibitem{furnkranz2008} J.~Fürnkranz, E.~Hüllermeier, E.~Loza Mencía, K.~Brinker. Multilabel classification via calibrated label ranking. \textit{Machine Learning}, 73(2):133--153, 2008.
+\end{thebibliography}
+}
+
+\end{document}

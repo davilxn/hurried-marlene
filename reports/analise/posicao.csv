@@ -1,0 +1,109 @@
+dataset,metric,family,k,posicao
+yeast,macro_gmean,topk,1,abaixo do BR
+yeast,macro_gmean,topk,2,abaixo do BR
+yeast,macro_gmean,topk,3,abaixo do BR
+yeast,macro_gmean,topk,5,abaixo do BR
+yeast,macro_gmean,random,1,abaixo do BR
+yeast,macro_gmean,random,2,abaixo do BR
+yeast,macro_gmean,random,3,abaixo do BR
+yeast,macro_gmean,random,5,abaixo do BR
+yeast,macro_gmean,placebo,1,abaixo do BR
+yeast,macro_gmean,placebo,2,abaixo do BR
+yeast,macro_gmean,placebo,3,abaixo do BR
+yeast,macro_gmean,placebo,5,abaixo do BR
+read,macro_gmean,topk,1,acima do BRPW
+read,macro_gmean,topk,2,acima do BRPW
+read,macro_gmean,topk,3,abaixo do BR
+read,macro_gmean,topk,5,abaixo do BR
+read,macro_gmean,random,1,acima do BRPW
+read,macro_gmean,random,2,abaixo do BR
+read,macro_gmean,random,3,abaixo do BR
+read,macro_gmean,random,5,abaixo do BR
+read,macro_gmean,placebo,1,acima do BRPW
+read,macro_gmean,placebo,2,acima do BRPW
+read,macro_gmean,placebo,3,acima do BRPW
+read,macro_gmean,placebo,5,inconclusivo
+synthetic,macro_gmean,topk,1,abaixo do BR
+synthetic,macro_gmean,topk,2,empata com o BR
+synthetic,macro_gmean,topk,3,empata com o BR
+synthetic,macro_gmean,topk,5,empata com o BR
+synthetic,macro_gmean,random,1,empata com o BR
+synthetic,macro_gmean,random,2,empata com o BRPW
+synthetic,macro_gmean,random,3,empata com o BRPW
+synthetic,macro_gmean,random,5,empata com o BRPW
+synthetic,macro_gmean,placebo,1,empata com o BRPW
+synthetic,macro_gmean,placebo,2,empata com o BRPW
+synthetic,macro_gmean,placebo,3,empata com o BRPW
+synthetic,macro_gmean,placebo,5,empata com o BRPW
+yeast,micro_gmean,topk,1,abaixo do BR
+yeast,micro_gmean,topk,2,empata com o BR
+yeast,micro_gmean,topk,3,empata com o BRPW
+yeast,micro_gmean,topk,5,empata com o BRPW
+yeast,micro_gmean,random,1,empata com o BRPW
+yeast,micro_gmean,random,2,empata com o BRPW
+yeast,micro_gmean,random,3,acima do BRPW
+yeast,micro_gmean,random,5,acima do BRPW
+yeast,micro_gmean,placebo,1,empata com o BRPW
+yeast,micro_gmean,placebo,2,acima do BRPW
+yeast,micro_gmean,placebo,3,acima do BRPW
+yeast,micro_gmean,placebo,5,acima do BRPW
+read,micro_gmean,topk,1,inconclusivo
+read,micro_gmean,topk,2,abaixo do BR
+read,micro_gmean,topk,3,abaixo do BR
+read,micro_gmean,topk,5,inconclusivo
+read,micro_gmean,random,1,inconclusivo
+read,micro_gmean,random,2,inconclusivo
+read,micro_gmean,random,3,inconclusivo
+read,micro_gmean,random,5,inconclusivo
+read,micro_gmean,placebo,1,inconclusivo
+read,micro_gmean,placebo,2,inconclusivo
+read,micro_gmean,placebo,3,inconclusivo
+read,micro_gmean,placebo,5,inconclusivo
+synthetic,micro_gmean,topk,1,abaixo do BR
+synthetic,micro_gmean,topk,2,empata com o BR
+synthetic,micro_gmean,topk,3,empata com o BR
+synthetic,micro_gmean,topk,5,empata com o BR
+synthetic,micro_gmean,random,1,empata com o BR
+synthetic,micro_gmean,random,2,empata com o BRPW
+synthetic,micro_gmean,random,3,empata com o BRPW
+synthetic,micro_gmean,random,5,empata com o BRPW
+synthetic,micro_gmean,placebo,1,empata com o BRPW
+synthetic,micro_gmean,placebo,2,empata com o BRPW
+synthetic,micro_gmean,placebo,3,empata com o BRPW
+synthetic,micro_gmean,placebo,5,empata com o BRPW
+yeast,ls_gmean,topk,1,abaixo do BR
+yeast,ls_gmean,topk,2,empata com o BR
+yeast,ls_gmean,topk,3,empata com o BRPW
+yeast,ls_gmean,topk,5,empata com o BRPW
+yeast,ls_gmean,random,1,empata com o BRPW
+yeast,ls_gmean,random,2,acima do BRPW
+yeast,ls_gmean,random,3,acima do BRPW
+yeast,ls_gmean,random,5,acima do BRPW
+yeast,ls_gmean,placebo,1,empata com o BRPW
+yeast,ls_gmean,placebo,2,acima do BRPW
+yeast,ls_gmean,placebo,3,acima do BRPW
+yeast,ls_gmean,placebo,5,acima do BRPW
+read,ls_gmean,topk,1,inconclusivo
+read,ls_gmean,topk,2,abaixo do BR
+read,ls_gmean,topk,3,abaixo do BR
+read,ls_gmean,topk,5,abaixo do BR
+read,ls_gmean,random,1,acima do BRPW
+read,ls_gmean,random,2,acima do BRPW
+read,ls_gmean,random,3,inconclusivo
+read,ls_gmean,random,5,acima do BRPW
+read,ls_gmean,placebo,1,acima do BRPW
+read,ls_gmean,placebo,2,acima do BRPW
+read,ls_gmean,placebo,3,acima do BRPW
+read,ls_gmean,placebo,5,inconclusivo
+synthetic,ls_gmean,topk,1,abaixo do BR
+synthetic,ls_gmean,topk,2,abaixo do BR
+synthetic,ls_gmean,topk,3,empata com o BR
+synthetic,ls_gmean,topk,5,empata com o BR
+synthetic,ls_gmean,random,1,empata com o BR
+synthetic,ls_gmean,random,2,entre BR e BRPW
+synthetic,ls_gmean,random,3,empata com o BRPW
+synthetic,ls_gmean,random,5,empata com o BRPW
+synthetic,ls_gmean,placebo,1,empata com o BRPW
+synthetic,ls_gmean,placebo,2,empata com o BRPW
+synthetic,ls_gmean,placebo,3,empata com o BRPW
+synthetic,ls_gmean,placebo,5,empata com o BRPW
